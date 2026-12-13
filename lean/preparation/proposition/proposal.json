@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be the set of positive integers $n$ such that for every prime divisor $p$ of $n$ there is a divisor $d$ of $n$ with $d>1$ and $d\\equiv 1\\pmod p$.",
+      "id": "prime-divisor-witness",
+      "lean_fragment": "let condition : ℕ → Prop := fun n =>\n  ∀ p : ℕ, Nat.Prime p → p ∣ n → ∃ d : ℕ, d ∣ n ∧ 1 < d ∧ d % p = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$。",
+      "id": "inclusive-count",
+      "lean_fragment": "let count : ℕ → ℕ := fun N => (by\n  classical\n  exact ((Finset.Icc (1 : ℕ) N).filter condition).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sqrt{\\log N}\\,\\log\\log N",
+      "id": "logarithmic-scale",
+      "lean_fragment": "let scale : ℕ → ℝ := fun N =>\n  Real.sqrt (Real.log (N : ℝ)) * Real.log (Real.log (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $c>0$ for which the following asymptotic holds?",
+      "id": "positive-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "计数上限 $N$ 取正整数。所有对数都是自然对数，$o(1)$ 表示随 $N\\to\\infty$ 趋于零的实数量。",
+      "id": "vanishing-error",
+      "lean_fragment": "∃ error : ℕ → ℝ,\n    Asymptotics.IsLittleO Filter.atTop error (fun _ : ℕ => (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
+      "id": "eventual-density-identity",
+      "lean_fragment": "Filter.Eventually\n      (fun N : ℕ => (count N : ℝ) / (N : ℝ) = Real.exp (-(c + error N) * scale N))\n      Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the witness for each prime divisor, counts eligible positive integers up to the cutoff, and expresses the conjecture as one positive constant and a vanishing error yielding the exponential identity at every sufficiently large cutoff.",
+      "credit": "Paul Erdős proposed the asymptotic in 1974. Eric Li proved matching bounds and identified the leading constant in Theorem 1.1 of the July 2026 revision. Li directed and audited the Lean formalization produced with Harmonic’s Aristotle.",
+      "motivation": "The Sylow theorems give the divisor condition for orders of nonabelian finite simple groups. Counting all integers that satisfy the condition gives an upper bound on the number of such orders. The problem asks for the leading rate of decay of the resulting proportion.",
+      "statement": "Let $A$ be the set of positive integers $n$ such that for every prime divisor $p$ of $n$ there is a divisor $d$ of $n$ with $d>1$ and $d\\equiv 1\\pmod p$. Let $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$. Is there a real constant $c>0$ for which the following asymptotic holds?\n\n$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
+      "title": "Erdős Problem 768 on the density decay of integers satisfying the Sylow divisor condition"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐个约束素因子的见证因子，统计截点以内符合条件的正整数，并用一个固定的正常数和一个趋零误差刻画所有充分大截点上的指数等式。",
+      "credit": "Paul Erdős 于 1974 年提出渐近猜想。Eric Li 在 2026 年 7 月修订版的定理 1.1 中证明了匹配的上下界，并确定主项常数。Li 指导并审查了借助 Harmonic 的 Aristotle 完成的 Lean 形式化。",
+      "motivation": "西洛定理保证非阿贝尔有限单群的阶满足这个因子条件。统计所有满足条件的整数，可以给这类群阶的个数提供上界。原题问这些整数所占比例的主衰减速率。",
+      "statement": "设 $A$ 为满足下列条件的正整数 $n$ 的集合。对 $n$ 的每个素因子 $p$，都存在 $n$ 的一个因子 $d$，满足 $d>1$ 且 $d\\equiv 1\\pmod p$。记 $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$。是否存在实常数 $c>0$ 使下式成立？\n\n$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
+      "title": "Erdős 第 768 题中的西洛因子条件与整数密度衰减"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-210148-6FD3-SylowDivisorDensityHasExponentialAsymptotic",
+  "review_scope": {
+    "boundary_cases": "1 没有素因子且在每个 N≥1 的闭区间内，故 A(1)=1 且 A(N)≥1。Icc 1 0 为空。最终等式仅要求在某个阈值之后成立，包含可以选择 N>e 使两层对数尺度严格为正。",
+    "correspondence": {
+      "conclusion": "闭合命题存在一个正实常数 c 和一个实值序列 error。error 在自然数 atTop 相对于常数一是小 o，所写指数等式在相同滤子上最终成立。",
+      "correspondence": "除以截点得到密度。对于正 c，将原文的相对误差乘以 c 得到冻结稿的加性误差。计数在整数截点间保持常数，且相邻截点的大小和对数尺度渐近相同，故正整数截点足以固定实截点原问。",
+      "definitions": "A 对应 V 的正整数成员。每个整除 n 的素数 p 都有自己的见证 d。Finset.Icc 1 N 取闭区间，过滤 condition 后取基数。scale 使用自然对数，根号只覆盖第一层 log N。",
+      "hypotheses": "原问对每个正整数 n 的全部素因子施加条件，无平方自由、奇偶、素因子数或群的阶等额外限制。自然数趋于无穷符合正整数截点的要求。",
+      "reviewer": "site-review-lgDTwghhD_xK64wwutHRVWRkjsf5OAtNWVP6S9Xw9z4",
+      "scope": "冻结范围为 E768 的完整等价真假命题。1974 年式（7）的单侧估计、只限制最大素因子的 U 及单群阶计数 S 是同节的其他陈述。Li 后来证明同一 V 的完整渐近并给出常数。",
+      "source_statement": "Erdős 的 1974 年原文第 I 节第 197 页定义 V 及计数函数，第 198 页式（7）之后另陈述精确渐近 V(x)=x exp(−(1+o(1))c₅√log x·log log x)。冻结简中和英文均询问等价的计数比例渐近。"
+    },
+    "dependencies": "冻结目标直接导入 Mathlib，使用自然数素性、整除与取模、Finset、实对数与指数及 Asymptotics 和 Filter。外部完整解答通过其独立定义和对数极限支持正向证明，经截点与公式转换对齐。本站接受证明须有同一题仓、PR、固定提交及同次 CI 运行和尝试的必需产物。",
+    "domains": "n、p、d 及 N 用自然数，计数的成员满足 1≤n≤N。常数与误差值在实数中，计数和截点在作比前分别强制转换到实数。论文的实数截点 x 计数等于其下取整截点的计数。",
+    "nonvacuity": "30 的素因子 2、3、5 分别可用 3、10、6 见证。任一素数自身不合格，因为可用的唯一大于一的因子是它自身，其余数为零。自然数 atTop 的每条尾部包含无限多个截点。",
+    "preparer": "site-publication-1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
+    "reviewer": "site-review-lgDTwghhD_xK64wwutHRVWRkjsf5OAtNWVP6S9Xw9z4",
+    "source_sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139",
+    "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Mathematica Balkanica 4 (1974), Section I, p. 197 for the definition and p. 198, paragraph after equation (7), for the asymptotic conjecture.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. Eric Li proved both asymptotic bounds and determined the leading constant in Theorem 1.1 of arXiv:2606.24872v2. Li directed and audited the Lean formalization produced with Harmonic’s Aristotle.",
+    "revision": "1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
+    "sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139"
+  },
+  "source_digest": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139",
+  "sources": {
+    "README.md": {
+      "sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet condition : ℕ → Prop := fun n =>\n  ∀ p : ℕ, Nat.Prime p → p ∣ n → ∃ d : ℕ, d ∣ n ∧ 1 < d ∧ d % p = 1\nlet count : ℕ → ℕ := fun N => (by\n  classical\n  exact ((Finset.Icc (1 : ℕ) N).filter condition).card)\nlet scale : ℕ → ℝ := fun N =>\n  Real.sqrt (Real.log (N : ℝ)) * Real.log (Real.log (N : ℝ))\n∃ c : ℝ, 0 < c ∧\n  ∃ error : ℕ → ℝ,\n    Asymptotics.IsLittleO Filter.atTop error (fun _ : ℕ => (1 : ℝ)) ∧\n    Filter.Eventually\n      (fun N : ℕ => (count N : ℝ) / (N : ℝ) = Real.exp (-(c + error N) * scale N))\n      Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789"
+  },
+  "target_id": "proposition"
+}

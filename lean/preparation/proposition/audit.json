@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时没有 p 满足触发条件，因而计入。若 n 本身为素数，d=1 被排除，d=n 对 p=n 的余数是零，因而该 n 排除。",
+      "clause": "prime-divisor-witness",
+      "conclusion": "每个相关的 p 都得到一个单独的因子 d，并且该同一个 d 同时满足整除、大小和取模三项要求。",
+      "definitions": "Nat.Prime p、p ∣ n、d ∣ n 和 1 < d 逐一对应素数、素因子、因子及严格大于一。p≥2 保证 d % p = 1 等价于同余。",
+      "dependencies": "该定义依赖 Mathlib 的自然数素性、整除和取模。素性蕴含 p≥2，使余数 1 落在标准余数范围内。",
+      "hypotheses": "必须同时满足 p 是素数且 p 整除 n，才能要求见证。由计数区间给出 n 的正性，因此没有在 condition 中另作假设。",
+      "nonvacuity": "n=30 时，p 为 2、3、5，分别取 d 为 3、10、6。三个见证都整除 30、严格大于一且在相应模下余一。",
+      "quantifiers": "condition 对每个候选 n 检查任一自然数 p，由素性及整除触发存在 d。d 在 p 的作用域内，可随 n 和 p 改变。",
+      "scope_and_credit": "条件取自 Erdős 1974 年第 197 页对 V 的定义，中文版的「每个素因子」与英文的 every prime divisor 均对应全体素因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 时计数为空，N=1 时仅有满足条件的 1。N=30 时 30 作为上端点确实入列，符合原文的 not exceeding。",
+      "clause": "inclusive-count",
+      "conclusion": "count N 是 V 中不超过 N 的成员数，对应中英两版 A(N) 的交集基数，并作为指数等式左侧的分子。",
+      "definitions": "Finset.Icc (1 : ℕ) N 包含两个端点，filter condition 保留且只保留满足条件的 n，card 对每个保留的整数计数一次。",
+      "dependencies": "classical 为有限集按 Prop 过滤提供可判定性。区间、过滤与基数都来自 Mathlib 依赖的有限集定义。",
+      "hypotheses": "原题的被计数对象是正整数，1≤n≤N 由闭区间编码。正文的整数截点在趋于无穷的断言中最终为正。",
+      "nonvacuity": "所有 N≥1 时，成员 1 保证计数和后续取对数的密度为正。素数 2 不入列，说明筛选确实限制了区间成员。",
+      "quantifiers": "每个自然数截点 N 决定一个有限区间，对区间中每个 n 检查同一 condition。筛选不改变原有每个素因子的量词。",
+      "scope_and_credit": "Erdős 在第 197 页用通用括注定义序列的计数函数。Li 的 `Acount` 使用自然数下取整作区间上端，在非负整数截点处与该 count 一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "小截点上的实对数总化取值与命题无关，因为指数等式只在尾部要求。N>e 时尺度严格为正，可以用于归一化。",
+      "clause": "logarithmic-scale",
+      "conclusion": "主尺度正是 √log N 乘以 log log N，整体乘进带负号的指数，且 √ 的作用域与原文及两种语言的公式一致。",
+      "definitions": "先将 N 转换成实数。Real.sqrt 只作用于 Real.log N，第二个因子 Real.log (Real.log N) 独立相乘，两个对数均为自然对数。",
+      "dependencies": "冻结文件使用 Mathlib 的 Real.log、Real.sqrt 和自然数到实数的强制转换。Li 的 `Sscale` 用同一实函数定义。",
+      "hypotheses": "两层对数的通常解析含义在充分大的正整数截点上适用。可在 N>e 的尾部同时取得 log N>1 与 log log N>0。",
+      "nonvacuity": "当 N 走向无穷时，√log N 和 log log N 都趋于无穷，乘积是最终正且发散的尺度，可以识别一个固定的主项常数。",
+      "quantifiers": "scale 对每个自然数 N 返回一个实数，用于同一截点处的等式。其定义没有独立常数或只在选定截点求值的量词。",
+      "scope_and_credit": "1974 年第 198 页式（7）后的精确渐近用这项乘积。第 197 页式（2）中的 √(log x·log log x) 是另一尺度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 不满足严格不等式，c<0 也不满足。固定 c 的先行量词排除了按每个 N 临时选择一个常数的读法。",
+      "clause": "positive-constant",
+      "conclusion": "冻结题面只要求存在正的渐近常数。Li 的正向定理给出具体见证 1/(2√log 2)，它因 log 2>0 而严格为正。",
+      "definitions": "0 < c 指实数严格正性。原文写 (1+o(1))c₅ 时，将相对误差乘 c₅ 得到冻结式的 c₅+o(1)。",
+      "dependencies": "用实数序关系解释正性。采用 Li 的常数作见证时，用到 2>1 蕴含 log 2>0，以及正数平方根为正。",
+      "hypotheses": "原文所计比例至多为一，最终正的尺度排除负常数。同时 V⊂U 与式（2）给出密度趋零，排除乘法写法中的零常数。E768 索引也明确写 c>0。",
+      "nonvacuity": "正实数见证的候选域非空，但仅选正实数并不足以证明目标。还须给出趋零的误差和适用于每个充分大截点的等式。",
+      "quantifiers": "∃ c 位于误差序列和最终截点等式的外层。先确定单一实数 c，再选整个误差序列，所有充分大的 N 共用 c。",
+      "scope_and_credit": "Erdős 提出存在性，原稿与固定目标一同保留该问法。Li 的 v2 定理 1.1 给出常数的值，作为后续更强结论登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在任何有限初始段为 error 选任意值均保持 atTop 上的趋零性质。在小截点尺度可能为零时，可以据此延拓序列。",
+      "clause": "vanishing-error",
+      "conclusion": "error N 精确承担 c+o(1) 中的加性误差。由外部归一化对数极限扣去 c₀，可构造这一实值序列。",
+      "definitions": "以 atTop 相对于恒等于实数 1 的函数取 IsLittleO，等价于 error 趋于零。常值比较函数的范数为一。",
+      "dependencies": "Mathlib 的 Asymptotics.IsLittleO 和 Filter.atTop 表达此条件，等价性来自相对常数一的范数估计。",
+      "hypotheses": "趋零要求沿完整的自然数尾部成立。正文没有规定误差的符号、单调性或具体衰减速率，Lean 同样只规定趋零。",
+      "nonvacuity": "atTop 上对每个正误差阈值都要给出真正的尾部控制，只在无穷子序列上误差趋零并不能满足这个条件。",
+      "quantifiers": "存在一个定义在全部自然数上的实值序列 error。任取 ε>0，误差的绝对值在某个自然数阈值之后始终小于 ε。",
+      "scope_and_credit": "中英文假设均把 o(1) 解释为随 N 趋于无穷而趋零的实数量。Erdős 的相对误差经固定正数缩放后有同一含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "该写法不对有限截点加等式约束。实数截点 x 与 N=⌊x⌋ 的计数相等，x/N→1 且 scale(x)/scale(N)→1，因此取整不会改变主项。",
+      "clause": "eventual-density-identity",
+      "conclusion": "命题的正向证明给出要求的完整指数渐近。其逻辑否定为不存在正 c 与趋零误差能使等式最终成立，回答原问的否定方向。",
+      "definitions": "分子 count N 与分母 N 先转为实数再作除法。右边是 Real.exp，负号作用于 c 与 error N 的和，再乘整个 scale N。",
+      "dependencies": "证明方向可由 Li 的 `Tendsto` 在 N 转成实数后的尾部复合得到。取 error N=log(N/count N)/scale N−c₀，再以正性和对数、指数互逆恢复等式。",
+      "hypotheses": "足够大时 N>e，同时 count N≥1，因此分母、计数和尺度都严格为正，可合法在指数式与归一化对数之间转换。",
+      "nonvacuity": "存在的阈值必须覆盖所有更大的整数，因为自然数 atTop 的尾部非空且无界。给出若干有效 n 或单侧界不足以推出这一等式。",
+      "quantifiers": "存在一个阈值，使每个达到该阈值的自然数 N 都满足精确等式。此量词与趋零条件使用同一个 atTop。",
+      "scope_and_credit": "Li 的书面与 Lean 主定理覆盖同一计数对象的两个方向的界并推出完整渐近。该结果支持 P 的证明方向。本站验收由题仓正式 CI 和相应落地回执记录。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af09c4d43939969596c00400b0c658deb158cc7d65bf2ce4e2ac8c12901f6959",
+  "repository": "lean4human/L4H-20261213-210148-6FD3-SylowDivisorDensityHasExponentialAsymptotic",
+  "reviewer_operation": "site-review-lgDTwghhD_xK64wwutHRVWRkjsf5OAtNWVP6S9Xw9z4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1974 年《Remarks on some problems in number theory》第 I 节第 197 页先定义 V 和不超过截点的计数，第 198 页在式（7）后明确猜测 V(x)=x exp(−(1+o(1))c₅√log x·log log x)。原文的 c₅ 在密度趋零且不超过一的约束下必须为正。冻结稿除以截点并将乘法误差改为加法误差，保留原命题的完整范围。实截点下取整时计数相同、截点比和尺度比均趋于一，故实、整数截点的两种表述等价。式（7）本身只写了 V 的单侧界，结尾对（7）的自引存在印刷歧义，两处均未给出该精确渐近的证明。Li 在 arXiv:2606.24872v2 定理 1.1 完整证明此渐近并确定正常数。其固定 Lean 极限在自然数截点上取整后可通过指数反演得到原等式。",
+  "source_digest": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139",
+  "target_id": "proposition"
+}
