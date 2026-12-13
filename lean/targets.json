@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-210148-6FD3-SylowDivisorDensityHasExponentialAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789",
+      "source": {
+        "revision": "8595c92dc93a0c024f0ce746b2f5e39474ef3ad3",
+        "path": "README.md",
+        "sha256": "41f07eec61d5135ac92b3ceaf00f5405e9976b3bc965d3ef2f026adb9d00a146",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Mathematica Balkanica 4 (1974), Section I, p. 197 for the definition and p. 198, paragraph after equation (7), for the asymptotic conjecture.",
+        "prior_credit": "Paul Erdős posed the conjecture. Eric Li proved both asymptotic bounds and determined the leading constant in Theorem 1.1 of arXiv:2606.24872v2. Li directed and audited the Lean formalization produced with Harmonic’s Aristotle."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be the set of positive integers $n$ such that for every prime divisor $p$ of $n$ there is a divisor $d$ of $n$ with $d>1$ and $d\\equiv 1\\pmod p$. Let $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$. Is there a real constant $c>0$ for which the following asymptotic holds?\n\n$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
+          "title": "Erdős Problem 768 on the density decay of integers satisfying the Sylow divisor condition",
+          "value": "The formal statement pins down the divisor condition for every prime factor and the leading scale of the counting proportion. It provides a precise target for verifying the matching upper and lower bounds."
+        },
+        "zh": {
+          "statement": "设 $A$ 为满足下列条件的正整数 $n$ 的集合。对 $n$ 的每个素因子 $p$，都存在 $n$ 的一个因子 $d$，满足 $d>1$ 且 $d\\equiv 1\\pmod p$。记 $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$。是否存在实常数 $c>0$ 使下式成立？\n\n$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
+          "title": "Erdős 第 768 题中的西洛因子条件与整数密度衰减",
+          "value": "形式化明确规定每个素因子都要有符合条件的因子，并固定计数比例在指数中的主尺度，为核验达到同一常数的上下界提供精确目标。"
+        }
+      }
+    }
+  }
 }
