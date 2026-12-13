@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789",
-      "source": {
-        "revision": "1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
-        "path": "README.md",
-        "sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Mathematica Balkanica 4 (1974), Section I, p. 197 for the definition and p. 198, paragraph after equation (7), for the asymptotic conjecture.",
-        "prior_credit": "Paul Erdős posed the conjecture. Eric Li proved both asymptotic bounds and determined the leading constant in Theorem 1.1 of arXiv:2606.24872v2. Li directed and audited the Lean formalization produced with Harmonic’s Aristotle."
-      },
       "reading": {
         "en": {
           "statement": "Let $A$ be the set of positive integers $n$ such that for every prime divisor $p$ of $n$ there is a divisor $d$ of $n$ with $d>1$ and $d\\equiv 1\\pmod p$. Let $A(N)=\\lvert A\\cap\\{1,\\ldots,N\\}\\rvert$. Is there a real constant $c>0$ for which the following asymptotic holds?\n\n$$\\frac{A(N)}{N}=\\exp\\!\\left(-(c+o(1))\\sqrt{\\log N}\\,\\log\\log N\\right)\\qquad (N\\to\\infty)$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 768 题中的西洛因子条件与整数密度衰减",
           "value": "形式化明确规定每个素因子都要有符合条件的因子，并固定计数比例在指数中的主尺度，为核验达到同一常数的上下界提供精确目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "1 没有素因子且在每个 N≥1 的闭区间内，故 A(1)=1 且 A(N)≥1。Icc 1 0 为空。最终等式仅要求在某个阈值之后成立，包含可以选择 N>e 使两层对数尺度严格为正。",
+        "correspondence": {
+          "conclusion": "闭合命题存在一个正实常数 c 和一个实值序列 error。error 在自然数 atTop 相对于常数一是小 o，所写指数等式在相同滤子上最终成立。",
+          "correspondence": "除以截点得到密度。对于正 c，将原文的相对误差乘以 c 得到冻结稿的加性误差。计数在整数截点间保持常数，且相邻截点的大小和对数尺度渐近相同，故正整数截点足以固定实截点原问。",
+          "definitions": "A 对应 V 的正整数成员。每个整除 n 的素数 p 都有自己的见证 d。Finset.Icc 1 N 取闭区间，过滤 condition 后取基数。scale 使用自然对数，根号只覆盖第一层 log N。",
+          "hypotheses": "原问对每个正整数 n 的全部素因子施加条件，无平方自由、奇偶、素因子数或群的阶等额外限制。自然数趋于无穷符合正整数截点的要求。",
+          "reviewer": "site-review-lgDTwghhD_xK64wwutHRVWRkjsf5OAtNWVP6S9Xw9z4",
+          "scope": "冻结范围为 E768 的完整等价真假命题。1974 年式（7）的单侧估计、只限制最大素因子的 U 及单群阶计数 S 是同节的其他陈述。Li 后来证明同一 V 的完整渐近并给出常数。",
+          "source_statement": "Erdős 的 1974 年原文第 I 节第 197 页定义 V 及计数函数，第 198 页式（7）之后另陈述精确渐近 V(x)=x exp(−(1+o(1))c₅√log x·log log x)。冻结简中和英文均询问等价的计数比例渐近。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib，使用自然数素性、整除与取模、Finset、实对数与指数及 Asymptotics 和 Filter。外部完整解答通过其独立定义和对数极限支持正向证明，经截点与公式转换对齐。本站接受证明须有同一题仓、PR、固定提交及同次 CI 运行和尝试的必需产物。",
+        "domains": "n、p、d 及 N 用自然数，计数的成员满足 1≤n≤N。常数与误差值在实数中，计数和截点在作比前分别强制转换到实数。论文的实数截点 x 计数等于其下取整截点的计数。",
+        "evidence": {
+          "audit_sha256": "3af4a0f1862d8883443344b840368cf01abb721fbb7009993d2ff6dd944c8a37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af09c4d43939969596c00400b0c658deb158cc7d65bf2ce4e2ac8c12901f6959"
+        },
+        "nonvacuity": "30 的素因子 2、3、5 分别可用 3、10、6 见证。任一素数自身不合格，因为可用的唯一大于一的因子是它自身，其余数为零。自然数 atTop 的每条尾部包含无限多个截点。",
+        "preparer": "site-publication-1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
+        "reviewer": "site-review-lgDTwghhD_xK64wwutHRVWRkjsf5OAtNWVP6S9Xw9z4",
+        "source_sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139",
+        "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Mathematica Balkanica 4 (1974), Section I, p. 197 for the definition and p. 198, paragraph after equation (7), for the asymptotic conjecture.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. Eric Li proved both asymptotic bounds and determined the leading constant in Theorem 1.1 of arXiv:2606.24872v2. Li directed and audited the Lean formalization produced with Harmonic’s Aristotle.",
+        "revision": "1796bd60e8168bffe249be2b0e9c2d44a68ae0a4",
+        "sha256": "2705eab727f16b90ff831e100f371799afa8b3f34c0cc02eec3a166da899b139"
+      },
+      "state": "ready",
+      "target_digest": "83e75baa9a6f992baaae6d933ba0de31c8076047735684307586f6a5c48d7789"
     }
   }
 }
